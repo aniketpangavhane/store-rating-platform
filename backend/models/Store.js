@@ -24,7 +24,7 @@ module.exports = (sequelize) => {
       validate: { len: [0, 400] }
     },
 
-    // ⭐ ADD THIS
+    
     ownerId: {
       type: DataTypes.INTEGER,
       allowNull: true

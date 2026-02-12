@@ -31,7 +31,7 @@ const AdminDashboard = () => {
     fetchStats();
   }, []);
 
-  // ✅ LOGOUT
+ 
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
@@ -40,7 +40,7 @@ const AdminDashboard = () => {
   return (
     <div className="p-8 bg-gray-50 min-h-screen">
 
-      {/* HEADER */}
+     
       <div className="flex justify-between items-center mb-8">
 
         <h1 className="text-3xl font-bold">
@@ -56,7 +56,7 @@ const AdminDashboard = () => {
 
       </div>
 
-      {/* STATS */}
+      
       {loading ? (
         <p>Loading stats...</p>
       ) : (
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* TABLES */}
+    
       <div className="space-y-10">
         <UserTable />
         <StoreTable />

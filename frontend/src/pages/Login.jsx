@@ -12,16 +12,16 @@ const Login = () => {
 
     const onSubmit = async (data) => {
         try {
-            setServerError(''); // Clear previous errors
+            setServerError(''); 
             
-            // 1. Call Backend
+            
             const response = await axios.post('http://localhost:5000/api/auth/login', data);
             
-            // 2. Save Token & Update Context
+           
             const { token, user } = response.data;
             login(token);
 
-            // 3. Redirect based on Role
+           
             switch(user.role) {
                 case 'ADMIN':
                     navigate('/admin');
@@ -30,7 +30,7 @@ const Login = () => {
                     navigate('/store-owner');
                     break;
                 default:
-                    navigate('/dashboard'); // Normal User
+                    navigate('/dashboard'); 
             }
 
         } catch (err) {
@@ -50,7 +50,7 @@ const Login = () => {
                 )}
 
                 <form onSubmit={handleSubmit(onSubmit)}>
-                    {/* Email Field */}
+                
                     <div className="mb-4">
                         <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
                         <input 
@@ -67,7 +67,7 @@ const Login = () => {
                         {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
                     </div>
 
-                    {/* Password Field */}
+                   
                     <div className="mb-6">
                         <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
                         <input 

@@ -11,7 +11,7 @@ const StoreOwnerDashboard = () => {
   const [ratings, setRatings] = useState([]);
   const [activeTab, setActiveTab] = useState("dashboard");
 
-  // ✅ NEW STATES (Fix loading stuck)
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -24,9 +24,7 @@ const StoreOwnerDashboard = () => {
     formState: { errors },
   } = useForm();
 
-  // ===============================
-  // FETCH OWNER DASHBOARD
-  // ===============================
+
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
@@ -54,25 +52,19 @@ const StoreOwnerDashboard = () => {
     fetchDashboard();
   }, []);
 
-  // ===============================
-  // LOGOUT
-  // ===============================
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
   };
 
-  // ===============================
-  // CHANGE PASSWORD
-  // ===============================
+ 
   const onChangePassword = async (data) => {
     alert("Password updated successfully! (Mock)");
     reset();
   };
 
-  // ===============================
-  // UI
-  // ===============================
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* HEADER */}
@@ -113,36 +105,35 @@ const StoreOwnerDashboard = () => {
         </div>
       </header>
 
-      {/* MAIN */}
+   
       <main className="flex-1 p-8 max-w-5xl mx-auto w-full">
-        {/* ================= DASHBOARD ================= */}
+        
         {activeTab === "dashboard" && (
           <>
-            {/* 🔄 LOADING */}
+       
             {loading && (
               <div className="text-center text-gray-500 mt-10">
                 Loading Store Data...
               </div>
             )}
 
-            {/* ❌ ERROR */}
             {!loading && error && (
               <div className="text-center text-red-500 mt-10">
                 {error}
               </div>
             )}
 
-            {/* ✅ DATA */}
+          
             {!loading && !error && storeData && (
               <div className="space-y-6">
-                {/* STORE NAME */}
+           
                 <div className="bg-white p-6 rounded shadow">
                   <h2 className="text-xl font-bold">
                     {storeData.name}
                   </h2>
                 </div>
 
-                {/* STATS */}
+             
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="bg-white p-6 rounded shadow border-l-4 border-blue-500">
                     <h3 className="text-sm text-gray-500 uppercase">
@@ -163,7 +154,6 @@ const StoreOwnerDashboard = () => {
                   </div>
                 </div>
 
-                {/* RATINGS TABLE */}
                 <div className="bg-white shadow rounded overflow-hidden">
                   <table className="min-w-full divide-y">
                     <thead className="bg-gray-50">
@@ -221,7 +211,7 @@ const StoreOwnerDashboard = () => {
           </>
         )}
 
-        {/* ================= SETTINGS ================= */}
+       
         {activeTab === "settings" && (
           <div className="bg-white p-6 rounded shadow max-w-md">
             <h3 className="text-lg font-bold mb-4">

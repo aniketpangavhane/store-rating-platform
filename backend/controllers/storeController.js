@@ -2,7 +2,7 @@ const { Store, User, Rating } = require('../models');
 const { Op } = require('sequelize');
 
 
-// ================= CREATE STORE =================
+
 exports.createStore = async (req, res) => {
   try {
     const { name, email, address, ownerId } = req.body;
@@ -52,7 +52,6 @@ exports.getAllStores = async (req, res) => {
       };
     }
 
-    // SORTING
     let order = [['name', 'ASC']];
 
     if (sort === 'name_desc') {
@@ -74,7 +73,7 @@ exports.getAllStores = async (req, res) => {
       ]
     });
 
-    // ✅ CALCULATE AVG + USER RATING
+    
     const formatted = stores.map(store => {
       const s = store.toJSON();
 
@@ -111,7 +110,7 @@ exports.getAllStores = async (req, res) => {
 };
 
 
-// ================= OWNER DASHBOARD =================
+
 exports.getOwnerDashboard = async (req, res) => {
   try {
     const store = await Store.findOne({
@@ -145,7 +144,7 @@ exports.getOwnerDashboard = async (req, res) => {
 };
 
 
-// ================= UPDATE STORE =================
+
 exports.updateStore = async (req, res) => {
   try {
     const { id } = req.params;
@@ -178,7 +177,7 @@ exports.updateStore = async (req, res) => {
 };
 
 
-// ================= DELETE STORE =================
+
 exports.deleteStore = async (req, res) => {
   try {
     const { id } = req.params;

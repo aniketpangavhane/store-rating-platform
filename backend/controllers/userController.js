@@ -89,7 +89,7 @@ exports.getAllUsers = async (req, res) => {
       { email: { [Op.iLike]: `%${search}%` } },
       { address: { [Op.iLike]: `%${search}%` } },
 
-      // FIX → ENUM search handled properly
+      
       {
         role: {
           [Op.in]: ['ADMIN', 'USER', 'STORE_OWNER'].filter(r =>
@@ -102,7 +102,6 @@ exports.getAllUsers = async (req, res) => {
 }
 
 
-    // ================= SORTING =================
     let order = [['name', 'ASC']];
 
     if (sort === 'email') {
@@ -113,7 +112,7 @@ exports.getAllUsers = async (req, res) => {
       order = [['role', 'ASC']];
     }
 
-    // ================= FETCH =================
+    
     const users = await User.findAll({
       where: whereClause,
       order,
@@ -132,7 +131,7 @@ exports.getAllUsers = async (req, res) => {
 
 
 
-// ================= UPDATE USER =================
+
 exports.updateUser = async (req, res) => {
   try {
     const { id } = req.params;
@@ -165,7 +164,7 @@ exports.updateUser = async (req, res) => {
 };
 
 
-// ================= DELETE USER =================
+
 exports.deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
@@ -191,7 +190,7 @@ exports.deleteUser = async (req, res) => {
 };
 
 
-// ================= ADMIN DASHBOARD =================
+
 exports.getDashboardStats = async (req, res) => {
   try {
     const totalUsers = await User.count();

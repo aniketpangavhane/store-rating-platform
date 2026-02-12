@@ -28,7 +28,7 @@ db.User = require('./User')(sequelize, Sequelize.DataTypes);
 db.Store = require('./Store')(sequelize, Sequelize.DataTypes);
 db.Rating = require('./Rating')(sequelize, Sequelize.DataTypes);
 
-// Associations
+
 db.Store.belongsTo(db.User, { as: 'owner', foreignKey: 'ownerId' });
 
 db.User.hasMany(db.Rating, { foreignKey: 'userId' });

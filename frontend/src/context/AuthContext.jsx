@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const decoded = jwtDecode(token);
 
-        // ✅ SAFE expiry check
+       
         if (decoded.exp && decoded.exp * 1000 < Date.now()) {
           logout();
         } else {
@@ -54,7 +54,7 @@ export const AuthProvider = ({ children }) => {
     window.location.href = "/login";
   };
 
-  // ✅ Prevent blank screen while loading
+ 
   if (loading) {
     return <div>Loading...</div>;
   }

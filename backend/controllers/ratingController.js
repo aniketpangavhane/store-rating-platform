@@ -3,29 +3,29 @@ const { Rating, Store, User } = require('../models');
 exports.submitRating = async (req, res) => {
     try {
         const { storeId, value } = req.body;
-        const userId = req.user.id; // From the auth middleware
+        const userId = req.user.id; 
 
-        // 1. Check if the store exists
+        
         const store = await Store.findByPk(storeId);
         if (!store) return res.status(404).json({ message: "Store not found." });
 
-        // 2. Check if User already rated this store
+       
         let existingRating = await Rating.findOne({
             where: { userId, storeId }
         });
 
         if (existingRating) {
-            // UPDATE existing rating
+           
             existingRating.value = value;
-            await existingRating.save(); // Triggers the 'afterUpdate' hook
+            await existingRating.save(); 
             return res.status(200).json({ message: "Rating updated!", rating: existingRating });
         } else {
-            // CREATE new rating
+           
             const newRating = await Rating.create({
                 userId,
                 storeId,
                 value
-            }); // Triggers the 'afterCreate' hook
+            }); 
             return res.status(201).json({ message: "Rating submitted!", rating: newRating });
         }
 
@@ -41,7 +41,7 @@ exports.getStoreRatings = async (req, res) => {
             where: { storeId },
             include: [{
                 model: User, 
-                attributes: ['name', 'email'] // Only send necessary fields
+                attributes: ['name', 'email'] 
             }],
             order: [['createdAt', 'DESC']]
         });

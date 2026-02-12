@@ -31,8 +31,7 @@ module.exports = (sequelize) => {
     password: {
       type: DataTypes.STRING,
       allowNull: false
-      // Note: Length validation (8-16) and complexity checks are better done 
-      // in the Controller before hashing, as the hashed string is long.
+      
     },
     address: {
       type: DataTypes.STRING,

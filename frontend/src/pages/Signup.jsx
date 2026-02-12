@@ -10,16 +10,15 @@ const Signup = () => {
 
     const onSubmit = async (data) => {
         try {
-            // Default role for public signup is usually 'NORMAL_USER'
-            // We don't send 'role' here unless you want to allow picking it (not recommended for security)
+      
             await axios.post('http://localhost:5000/api/auth/signup', data);
-            navigate('/login'); // Redirect to login on success
+            navigate('/login');
         } catch (err) {
             setServerError(err.response?.data?.message || 'Signup failed.');
         }
     };
 
-    // Watch password to confirm match (optional enhancement)
+   
     const password = watch("password");
 
     return (
@@ -30,7 +29,7 @@ const Signup = () => {
                 {serverError && <div className="text-red-500 mb-4 text-center">{serverError}</div>}
 
                 <form onSubmit={handleSubmit(onSubmit)}>
-                    {/* Name */}
+           
                     <div className="mb-4">
                         <label className="block text-gray-700 text-sm font-bold mb-2">Name</label>
                         <input 
@@ -44,7 +43,7 @@ const Signup = () => {
                         {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
                     </div>
 
-                    {/* Email */}
+                
                     <div className="mb-4">
                         <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
                         <input 
@@ -54,7 +53,7 @@ const Signup = () => {
                         />
                     </div>
 
-                    {/* Address */}
+               
                     <div className="mb-4">
                         <label className="block text-gray-700 text-sm font-bold mb-2">Address</label>
                         <textarea 
@@ -63,7 +62,7 @@ const Signup = () => {
                         ></textarea>
                     </div>
 
-                    {/* Password */}
+                 
                     <div className="mb-6">
                         <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
                         <input 
